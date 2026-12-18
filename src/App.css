@@ -950,7 +950,6 @@ h4 {
   border: 0;
   padding: 0;
   background: linear-gradient(145deg, #eff8fe, #fff);
-  cursor: pointer;
 }
 
 .card .ph img {
@@ -2076,6 +2075,24 @@ html[lang="ta"] body {
 
   .card .ph {
     aspect-ratio: 4 / 3;
+  }
+
+  .card .bd {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .card .tag {
+    min-height: 0;
+  }
+
+  .card .dots,
+  .card .product-price {
+    margin: 0;
+  }
+
+  .card .btn {
+    margin-top: 0;
   }
 }
 

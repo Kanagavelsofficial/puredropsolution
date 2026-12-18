@@ -80,19 +80,14 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
         <div className="grid">
           {products.map((product) => (
             <article className="card" key={product.name} data-reveal>
-              <button
-                className="ph"
-                type="button"
-                aria-label={`${copy.details}: ${product.name}`}
-                onClick={() => openProduct(product)}
-              >
+              <div className="ph">
                 <img
                   src={product.image}
                   alt={copy.productImageAlt(product.name)}
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
               <div className="bd">
                 <h3>{product.name}</h3>
                 <div className="tag">{product.tag}</div>
