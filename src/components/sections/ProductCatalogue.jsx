@@ -1,0 +1,209 @@
+import { useEffect, useRef, useState } from 'react'
+import { couponCode, couponFactor, couponPercent, generalWhatsApp, phone, products } from '../../data/catalogue.js'
+import { useLanguage } from '../../context/useLanguage.js'
+import { PageIntro, WhatsAppIcon } from '../Shared.jsx'
+import { formatPrice } from '../../utils/formatPrice.js'
+
+export default function ProductCatalogue({ headingLevel = 'h1' }) {
+  const { copy } = useLanguage()
+  const [activeProduct, setActiveProduct] = useState(null)
+  const [selectedColor, setSelectedColor] = useState(0)
+  const [couponInput, setCouponInput] = useState('')
+  const [couponApplied, setCouponApplied] = useState(false)
+  const [couponError, setCouponError] = useState('')
+  const dialogRef = useRef(null)
+  const couponResultRef = useRef(null)
+  const selectedProductColor = activeProduct?.colors[selectedColor]
+  const discountedPrice = activeProduct
+    ? Math.round(activeProduct.price * couponFactor)
+    : 0
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (activeProduct && dialog && !dialog.open) dialog.showModal()
+  }, [activeProduct])
+
+  useEffect(() => {
+    if (!couponApplied || !couponResultRef.current) return
+
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth'
+    couponResultRef.current.scrollIntoView({ behavior, block: 'center' })
+  }, [couponApplied])
+
+  function openProduct(product) {
+    setSelectedColor(0)
+    setCouponInput('')
+    setCouponApplied(false)
+    setCouponError('')
+    setActiveProduct(product)
+  }
+
+  function closeDialog() {
+    if (dialogRef.current?.open) dialogRef.current.close()
+    setActiveProduct(null)
+  }
+
+  function applyCoupon() {
+    if (couponInput.trim().toUpperCase() === couponCode) {
+      setCouponApplied(true)
+      setCouponError('')
+      return
+    }
+
+    setCouponApplied(false)
+    setCouponError(copy.couponInvalid)
+  }
+
+  const productWhatsApp = activeProduct && selectedProductColor
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(
+        `Hi, I'm interested in ${activeProduct.name} in ${selectedProductColor.name} colour. ${
+          couponApplied
+            ? `Coupon ${couponCode} applied. The listed price is ${formatPrice(activeProduct.price)} and the estimated price after ${couponPercent}% off is ${formatPrice(discountedPrice)}. Please confirm.`
+            : couponInput.trim()
+              ? `Please confirm whether coupon code ${couponInput.trim()} can be applied to the listed price of ${formatPrice(activeProduct.price)}.`
+              : `The listed price is ${formatPrice(activeProduct.price)}. Please share available offers.`
+        }`,
+      )}`
+    : generalWhatsApp
+
+  return (
+    <>
+      <PageIntro
+        eyebrow="FIND YOUR PERFECT FIT"
+        title={copy.products}
+        description={copy.productsIntro}
+        headingLevel={headingLevel}
+      />
+      <section className="prod page-section">
+        <div className="grid">
+          {products.map((product) => (
+            <article className="card" key={product.name} data-reveal>
+              <button
+                className="ph"
+                type="button"
+                aria-label={`${copy.details}: ${product.name}`}
+                onClick={() => openProduct(product)}
+              >
+                <img
+                  src={product.image}
+                  alt={copy.productImageAlt(product.name)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div className="bd">
+                <h3>{product.name}</h3>
+                <div className="tag">{product.tag}</div>
+                <div className="dots" aria-label={`${product.colors.length} colour options`}>
+                  {product.colors.map((color) => (
+                    <span key={color.name} title={color.name} style={{ background: color.hex }} />
+                  ))}
+                </div>
+                <div className="product-price">
+                  <span>{copy.priceRange}</span>
+                  <strong>{formatPrice(product.price)}</strong>
+                </div>
+                <button className="btn line" type="button" onClick={() => openProduct(product)}>
+                  {copy.details}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="offer-note">{copy.priceNote}</p>
+      </section>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={activeProduct ? `${activeProduct.name} details` : 'Machine details'}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) closeDialog()
+        }}
+        onClose={() => setActiveProduct(null)}
+      >
+        <button className="x" type="button" aria-label={copy.close} onClick={closeDialog}>
+          &times;
+        </button>
+        {activeProduct && selectedProductColor && (
+          <div className="dl">
+            <div className="pic">
+              <img src={selectedProductColor.image || activeProduct.image} alt={copy.productImageAlt(activeProduct.name)} />
+            </div>
+            <div className="info">
+              <h3>{activeProduct.name}</h3>
+              <div className="detail-price">
+                <span>{copy.priceRange}</span>
+                <strong className={couponApplied ? 'price-struck' : ''}>
+                  {formatPrice(activeProduct.price)}
+                </strong>
+              </div>
+              {couponApplied && (
+                <div className="coupon-result" ref={couponResultRef} role="status">
+                  <span>{copy.discountedPrice}</span>
+                  <strong>{formatPrice(discountedPrice)}</strong>
+                  <small>You save {formatPrice(activeProduct.price - discountedPrice)}</small>
+                </div>
+              )}
+              <ul>
+                {activeProduct.details.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
+              <h4>{copy.colourOptions}</h4>
+              <div className="sw">
+                {activeProduct.colors.map((color, index) => (
+                  <button
+                    key={color.name}
+                    type="button"
+                    aria-pressed={selectedColor === index}
+                    onClick={() => setSelectedColor(index)}
+                  >
+                    <i style={{ background: color.hex }} />
+                    {color.name}
+                  </button>
+                ))}
+              </div>
+              <p className="note">{copy.colourNote} {copy.priceNote}</p>
+              <div className="coupon-input-group">
+                <label htmlFor="coupon-code">{copy.couponPrompt}</label>
+                <input
+                  id="coupon-code"
+                  type="text"
+                  value={couponInput}
+                  aria-invalid={Boolean(couponError)}
+                  aria-describedby="coupon-status"
+                  onChange={(event) => {
+                    setCouponInput(event.target.value)
+                    setCouponApplied(false)
+                    setCouponError('')
+                  }}
+                  placeholder={copy.couponPlaceholder}
+                  autoComplete="off"
+                  maxLength={40}
+                />
+                <div className="coupon-apply-row">
+                  <button className="btn line" type="button" onClick={applyCoupon}>
+                    {copy.applyCoupon}
+                  </button>
+                  <small
+                    id="coupon-status"
+                    className={couponError ? 'coupon-error' : ''}
+                    role={couponError ? 'alert' : 'status'}
+                  >
+                    {couponError || (couponApplied ? copy.couponApplied : copy.couponHelp)}
+                  </small>
+                </div>
+              </div>
+              <div className="acts">
+                <a className="btn wa" href={productWhatsApp} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon /><span>{copy.sendEnquiry}</span>
+                </a>
+                <a className="btn call" href={`tel:+${phone}`}>{copy.callNow}</a>
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
+  )
+}
