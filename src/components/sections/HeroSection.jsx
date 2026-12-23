@@ -85,8 +85,8 @@ export default function HeroSection() {
         <div className="hero-copy" data-reveal>
           <span className="eyebrow">PURE DROP · PURE WATER</span>
           <h1>
-            <span className="hero-title-first">Pure water,</span>
-            <span className="hero-title-accent">made simple.</span>
+            <span className="hero-title-first">Pure Drop,</span>
+            <span className="hero-title-accent">Water Solution</span>
           </h1>
           <div className="q">
             <p>{copy.promise1}</p>

@@ -11,7 +11,7 @@ export const products = [
     name: 'Mars Purifier',
     tag: 'Reverse Osmosis (RO) system',
     image: '/images/img-black.jpg',
-    price: 7000,
+    price: 8500,
     details: [
       'Reverse Osmosis (RO) system',
       '100% pure water',
@@ -22,17 +22,17 @@ export const products = [
       'Wall-mount design',
     ],
     colors: [
-      { name: 'Black', hex: '#16161A', image: '/images/img-black.jpg' },
-      { name: 'Brown', hex: '#5A1F1B', image: '/images/mars-purifier-brown.jpg' },
-      { name: 'Gray', hex: '#7A7D84', image: '/images/mars-purifier-gray.jpg' },
-      { name: 'White', hex: '#F4F6F8', image: '/images/mars-purifier-white.jpg' },
+      { name: 'Black', hex: '#16161A', image: '/images/Aqua mars ro/black.png' },
+      { name: 'Brown', hex: '#5A1F1B', image: '/images/Aqua mars ro/purple.png' },
+      { name: 'Gray', hex: '#7A7D84', image: '/images/Aqua mars ro/gray.png' },
+      { name: 'White', hex: '#F4F6F8', image: '/images/Aqua mars ro/white.png' },
     ],
   },
   {
     name: 'i-PEARS',
     tag: 'Multi-stage RO purifier',
     image: '/images/img-ip-blue.jpg',
-    price: 7000,
+    price: 9500,
     details: [
       'Reverse Osmosis (RO) purification',
       'High quality multi-stage purification',
@@ -54,7 +54,7 @@ export const products = [
     name: 'Waterlily RO',
     tag: 'Wave-design RO purifier',
     image: '/images/img-wl-blue.jpg',
-    price: 7000,
+    price: 8500,
     details: [
       'Reverse Osmosis (RO) purification',
       '100% pure water',
@@ -73,8 +73,8 @@ export const products = [
   {
     name: 'Hi-Flo',
     tag: 'RO + Mineral purifier, 9 litres',
-    image: '/images/hi-flo-main.jpg',
-    price: 7000,
+    image: '/images/Hi-flo Ro/blue.png',
+    price: 8200,
     details: [
       'Reverse Osmosis (RO) + Mineral purification',
       '9 litres storage tank',
@@ -85,16 +85,18 @@ export const products = [
       'Large transparent tank with LED indicators',
     ],
     colors: [
-      { name: 'Blue', hex: '#2F7FA0', image: '/images/hi-flo-blue.jpg' },
+      { name: 'Blue', hex: '#2F7FA0', image: '/images/Hi-flo Ro/blue.png' },
       { name: 'Cherry', hex: '#8A1426', image: '/images/hi-flo-cherry.jpg' },
-      { name: 'Black', hex: '#1A1A1F', image: '/images/hi-flo-black.jpg' },
+      { name: 'Black', hex: '#1A1A1F', image: '/images/Hi-flo Ro/black.png' },
+      { name: 'Grey', hex: '#8B9098', image: '/images/Hi-flo Ro/gray.png' },
+      { name: 'White', hex: '#ffffff', image: '/images/Hi-flo Ro/white.png' },
     ],
   },
   {
     name: 'Aqua Innovica',
     tag: 'Zinc + Copper + Alkaline water purifier',
     image: '/images/aqua-innovica-main.jpg',
-    price: 7000,
+    price: 9900,
     details: [
       'Zinc + Copper + Alkaline mineral purification',
       'Quality filter with added minerals',
@@ -104,16 +106,16 @@ export const products = [
       'Brand: Nile',
     ],
     colors: [
-      { name: 'Black', hex: '#1F1F22', image: '/images/aqua-innovica-black.jpg' },
+      { name: 'Black', hex: '#1F1F22', image: '/images/INNOVICA RO/black.png' },
       {
         name: 'Candy White (Aqua Green)',
         hex: '#2FB9B2',
-        image: '/images/aqua-innovica-candy-white-aqua-green.jpg',
+        image: '/images/INNOVICA RO/green.png',
       },
       {
         name: 'Metallic Steel Grey',
         hex: '#8B9098',
-        image: '/images/aqua-innovica-metallic-steel-grey.jpg',
+        image: '/images/INNOVICA RO/grey.png',
       },
       {
         name: 'Metallic Energy Blue',
@@ -126,8 +128,8 @@ export const products = [
   {
     name: 'Aqua 2090',
     tag: 'RO + Copper with Alkaline purifier',
-    image: '/images/aqua-2090-main.jpg',
-    price: 7000,
+    image: '/images/Aqua 2090/black.png',
+    price: 9500,
     details: [
       'Advance technology: RO + Copper with Alkaline',
       'Unique & elegant design',
@@ -136,15 +138,61 @@ export const products = [
       'Compact wall-mount / table-top design',
     ],
     colors: [
-      { name: 'White', hex: '#F2F4F7', image: '/images/aqua-2090-white.jpg' },
-      { name: 'Black', hex: '#2A2A30', image: '/images/aqua-2090-black.jpg' },
-      { name: 'Sky Blue', hex: '#A9D3E0', image: '/images/aqua-2090-sky-blue.jpg' },
+      { name: 'White', hex: '#F2F4F7', image: '/images/Aqua 2090/white.jpg' },
+      { name: 'Black', hex: '#2A2A30', image: '/images/Aqua 2090/black.png' },
+      { name: 'Sky Blue', hex: '#A9D3E0', image: '/images/Aqua 2090/sky blue.jpg' },
       { name: 'Pink', hex: '#E9B1B8', image: '/images/aqua-2090-pink.jpg' },
-      { name: 'Beige', hex: '#CFC59A', image: '/images/aqua-2090-beige.jpg' },
-      { name: 'Grey', hex: '#9A9DA2', image: '/images/aqua-2090-grey.jpg' },
-      { name: 'Green', hex: '#9CC77F', image: '/images/aqua-2090-green.jpg' },
+      { name: 'Beige', hex: '#CFC59A', image: '/images/Aqua 2090/pistah.jpg' },
+      { name: 'Grey', hex: '#9A9DA2', image: '/images/Aqua 2090/gray.jpg' },
+      { name: 'Green', hex: '#9CC77F', image: '/images/Aqua 2090/green.jpg' },
     ],
   },
+
+  {
+    name: 'Aqua V5 Ro',
+    tag: 'RO + Copper with Alkaline purifier',
+    image: '/images/Aqua V5 Ro/gray.jpg',
+    price: 9500,
+    details: [
+      'Advance technology: RO + Copper with Alkaline',
+      'Unique & elegant design',
+      'Transparent side water tank',
+      'LED indicator lights',
+      'Compact wall-mount / table-top design',
+    ],
+    colors: [
+     
+      { name: 'Black', hex: '#2A2A30', image: '/images/Aqua V5 Ro/black.png' },
+      { name: 'Sky Blue', hex: '#A9D3E0', image: '/images/Aqua V5 Ro/skyblue.jpg' },
+      { name: 'red', hex: '#a52d10', image: '/images/Aqua V5 Ro/red.png' },
+      { name: 'Grey', hex: '#9A9DA2', image: '/images/Aqua V5 Ro/gray.jpg' },
+    
+    ],
+  },
+
+    {
+    name: 'LX ONE RO',
+    tag: 'RO + Copper with Alkaline purifier',
+    image: '/images/Lx one Ro/black.png',
+    price: 9500,
+    details: [
+      'Advance technology: RO + Copper with Alkaline',
+      'Unique & elegant design',
+      'Transparent side water tank',
+      'LED indicator lights',
+      'Compact wall-mount / table-top design',
+    ],
+    colors: [
+     
+      { name: 'Black', hex: '#2A2A30', image: '/images/Lx one Ro/black.png' },
+      { name: 'Grey', hex: '#9A9DA2', image: '/images/Lx one Ro/gray.png' },
+      { name: 'red', hex: '#a52d10', image: '/images/Lx one Ro/red.png' },
+     
+    
+    ],
+  },
+
+
 ]
 
 export const services = [
