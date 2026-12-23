@@ -12,6 +12,9 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
   const [couponApplied, setCouponApplied] = useState(false)
   const [couponError, setCouponError] = useState('')
   const dialogRef = useRef(null)
+  const viewerRef = useRef(null)
+  const viewerRotationRef = useRef({ x: 0, y: 0 })
+  const viewerDragRef = useRef(null)
   const couponResultRef = useRef(null)
   const activeColorIndex = activeProduct
     ? (selectedColors[activeProduct.name] ?? 0)
@@ -36,6 +39,8 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
   }, [couponApplied])
 
   function openProduct(product) {
+    viewerRotationRef.current = { x: 0, y: 0 }
+    viewerDragRef.current = null
     setCouponInput('')
     setCouponApplied(false)
     setCouponError('')
@@ -48,6 +53,81 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
         ? current
         : { ...current, [productName]: colorIndex }
     ))
+  }
+
+  function setViewerRotation(rotationX, rotationY) {
+    const x = Math.max(-18, Math.min(18, rotationX))
+    const y = Math.max(-24, Math.min(24, rotationY))
+    viewerRotationRef.current = { x, y }
+    viewerRef.current?.style.setProperty('--rotation-x', `${x}deg`)
+    viewerRef.current?.style.setProperty('--rotation-y', `${y}deg`)
+  }
+
+  function resetViewerRotation() {
+    viewerDragRef.current = null
+    viewerRef.current?.classList.remove('is-dragging')
+    setViewerRotation(0, 0)
+  }
+
+  function handleViewerPointerDown(event) {
+    if (!event.isPrimary || event.button !== 0) return
+    if (event.target instanceof Element && event.target.closest('button')) return
+
+    viewerDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      rotationX: viewerRotationRef.current.x,
+      rotationY: viewerRotationRef.current.y,
+    }
+    event.currentTarget.classList.add('is-dragging')
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function handleViewerPointerMove(event) {
+    const drag = viewerDragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    setViewerRotation(
+      drag.rotationX - (event.clientY - drag.startY) * 0.35,
+      drag.rotationY + (event.clientX - drag.startX) * 0.35,
+    )
+  }
+
+  function handleViewerPointerEnd(event) {
+    if (viewerDragRef.current?.pointerId !== event.pointerId) return
+    viewerDragRef.current = null
+    event.currentTarget.classList.remove('is-dragging')
+  }
+
+  function handleViewerKeyDown(event) {
+    const { x, y } = viewerRotationRef.current
+    const step = 5
+
+    switch (event.key) {
+      case 'ArrowLeft':
+        event.preventDefault()
+        setViewerRotation(x, y - step)
+        break
+      case 'ArrowRight':
+        event.preventDefault()
+        setViewerRotation(x, y + step)
+        break
+      case 'ArrowUp':
+        event.preventDefault()
+        setViewerRotation(x + step, y)
+        break
+      case 'ArrowDown':
+        event.preventDefault()
+        setViewerRotation(x - step, y)
+        break
+      case 'Home':
+        event.preventDefault()
+        resetViewerRotation()
+        break
+      default:
+        break
+    }
   }
 
   function closeDialog() {
@@ -109,6 +189,11 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
                 <div className="bd">
                   <h3>{product.name}</h3>
                   <div className="tag">{product.tag}</div>
+                  <ul className="machine-highlights">
+                    {product.details.slice(1, 3).map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
                   <div
                     className="dots"
                     role="group"
@@ -156,8 +241,41 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
         </button>
         {activeProduct && selectedProductColor && (
           <div className="dl">
-            <div className="pic">
-              <img src={selectedProductColor.image || activeProduct.image} alt={copy.productImageAlt(activeProduct.name)} />
+            <div
+              ref={viewerRef}
+              className="pic"
+              role="group"
+              tabIndex={0}
+              aria-label={`${activeProduct.name} interactive image viewer`}
+              aria-describedby="product-viewer-instructions"
+              onPointerDown={handleViewerPointerDown}
+              onPointerMove={handleViewerPointerMove}
+              onPointerUp={handleViewerPointerEnd}
+              onPointerCancel={handleViewerPointerEnd}
+              onLostPointerCapture={handleViewerPointerEnd}
+              onKeyDown={handleViewerKeyDown}
+            >
+              <span className="detail-viewer-hint" aria-hidden="true">DRAG TO ROTATE</span>
+              <span id="product-viewer-instructions" className="visually-hidden">
+                Drag the image to tilt it. Use the arrow keys to rotate and Home to reset.
+              </span>
+              <img
+                src={selectedProductColor.image || activeProduct.image}
+                alt={`${copy.productImageAlt(activeProduct.name)} (${selectedProductColor.name})`}
+                draggable="false"
+              />
+              <span className="detail-image-colour" aria-hidden="true">
+                <i style={{ background: selectedProductColor.hex }} />
+                {selectedProductColor.name}
+              </span>
+              <button
+                className="detail-viewer-reset"
+                type="button"
+                aria-label="Reset product image rotation"
+                onClick={resetViewerRotation}
+              >
+                Reset view
+              </button>
             </div>
             <div className="info">
               <h3>{activeProduct.name}</h3>

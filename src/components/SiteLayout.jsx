@@ -200,6 +200,22 @@ function SiteFooter() {
                 <b>Pure Drop<br />Water Solutions</b>
               </div>
               <p>{copy.footerTag}<br />{copy.domestic}</p>
+              <a
+                className="footer-social-link"
+                href="https://www.instagram.com/pure_drop_water_solution_1/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Pure Drop Water Solutions on Instagram"
+              >
+                <span className="footer-social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" />
+                  </svg>
+                </span>
+                <span>Instagram</span>
+              </a>
             </div>
             <div>
               <h4>{copy.quickLinks}</h4>

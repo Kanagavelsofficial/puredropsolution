@@ -3724,13 +3724,44 @@ dialog.product-dialog::backdrop {
 }
 
 @media (max-width: 720px) {
+  dialog.product-dialog[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    height: 94vh;
+    overflow: hidden;
+  }
+
+  .dl {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(220px, 48vh, 390px) minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
   .dl .pic {
-    position: relative;
-    height: clamp(220px, 48vh, 390px);
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    height: 100%;
+    min-height: 0;
   }
 
   .dl .pic img {
     padding: 4px 12px 8px;
+  }
+
+  .dl .info {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    margin: 0;
   }
 }
 
@@ -4287,9 +4318,9 @@ footer li a:hover {
 
 .footer-social-icon {
   border-color: rgba(255, 255, 255, 0.25);
-  background: linear-gradient(135deg, #1e7fd8, #3ab4f2);
+  background: linear-gradient(135deg, #8154d9, #d52c77 55%, #f68f33);
   color: #fff;
-  box-shadow: 0 6px 15px rgba(11, 42, 122, 0.22);
+  box-shadow: 0 6px 15px rgba(213, 44, 119, 0.28);
 }
 
 dialog.product-dialog {
