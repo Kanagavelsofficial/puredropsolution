@@ -7,13 +7,16 @@ import { formatPrice } from '../../utils/formatPrice.js'
 export default function ProductCatalogue({ headingLevel = 'h1' }) {
   const { copy } = useLanguage()
   const [activeProduct, setActiveProduct] = useState(null)
-  const [selectedColor, setSelectedColor] = useState(0)
+  const [selectedColors, setSelectedColors] = useState({})
   const [couponInput, setCouponInput] = useState('')
   const [couponApplied, setCouponApplied] = useState(false)
   const [couponError, setCouponError] = useState('')
   const dialogRef = useRef(null)
   const couponResultRef = useRef(null)
-  const selectedProductColor = activeProduct?.colors[selectedColor]
+  const activeColorIndex = activeProduct
+    ? (selectedColors[activeProduct.name] ?? 0)
+    : 0
+  const selectedProductColor = activeProduct?.colors[activeColorIndex]
   const discountedPrice = activeProduct
     ? Math.round(activeProduct.price * couponFactor)
     : 0
@@ -33,11 +36,18 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
   }, [couponApplied])
 
   function openProduct(product) {
-    setSelectedColor(0)
     setCouponInput('')
     setCouponApplied(false)
     setCouponError('')
     setActiveProduct(product)
+  }
+
+  function selectProductColor(productName, colorIndex) {
+    setSelectedColors((current) => (
+      current[productName] === colorIndex
+        ? current
+        : { ...current, [productName]: colorIndex }
+    ))
   }
 
   function closeDialog() {
@@ -78,39 +88,62 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
       />
       <section className="prod page-section">
         <div className="grid">
-          {products.map((product) => (
-            <article className="card" key={product.name} data-reveal>
-              <div className="ph">
-                <img
-                  src={product.image}
-                  alt={copy.productImageAlt(product.name)}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="bd">
-                <h3>{product.name}</h3>
-                <div className="tag">{product.tag}</div>
-                <div className="dots" aria-label={`${product.colors.length} colour options`}>
-                  {product.colors.map((color) => (
-                    <span key={color.name} title={color.name} style={{ background: color.hex }} />
-                  ))}
+          {products.map((product) => {
+            const selectedColorIndex = selectedColors[product.name] ?? 0
+            const selectedColor = product.colors[selectedColorIndex]
+
+            return (
+              <article className="card machine-card" key={product.name} data-reveal>
+                <div className="ph machine-card-image">
+                  <img
+                    key={`${product.name}-${selectedColorIndex}`}
+                    src={selectedColor?.image || product.image}
+                    alt={selectedColor
+                      ? `${copy.productImageAlt(product.name)} (${selectedColor.name})`
+                      : copy.productImageAlt(product.name)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="machine-image-label" aria-hidden="true">PURE DROP</span>
                 </div>
-                <div className="product-price">
-                  <span>{copy.priceRange}</span>
-                  <strong>{formatPrice(product.price)}</strong>
+                <div className="bd">
+                  <h3>{product.name}</h3>
+                  <div className="tag">{product.tag}</div>
+                  <div
+                    className="dots"
+                    role="group"
+                    aria-label={`Choose a colour for ${product.name}`}
+                  >
+                    {product.colors.map((color, index) => (
+                      <button
+                        key={color.name}
+                        type="button"
+                        className={selectedColorIndex === index ? 'is-selected' : ''}
+                        style={{ '--swatch-colour': color.hex }}
+                        title={color.name}
+                        aria-label={color.name}
+                        aria-pressed={selectedColorIndex === index}
+                        onClick={() => selectProductColor(product.name, index)}
+                      />
+                    ))}
+                  </div>
+                  <div className="product-price">
+                    <span>{copy.priceRange}</span>
+                    <strong>{formatPrice(product.price)}</strong>
+                  </div>
+                  <button className="btn line" type="button" onClick={() => openProduct(product)}>
+                    {copy.details}
+                  </button>
                 </div>
-                <button className="btn line" type="button" onClick={() => openProduct(product)}>
-                  {copy.details}
-                </button>
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
         <p className="offer-note">{copy.priceNote}</p>
       </section>
 
       <dialog
+        className="product-dialog"
         ref={dialogRef}
         aria-label={activeProduct ? `${activeProduct.name} details` : 'Machine details'}
         onClick={(event) => {
@@ -150,8 +183,8 @@ export default function ProductCatalogue({ headingLevel = 'h1' }) {
                   <button
                     key={color.name}
                     type="button"
-                    aria-pressed={selectedColor === index}
-                    onClick={() => setSelectedColor(index)}
+                    aria-pressed={activeColorIndex === index}
+                    onClick={() => selectProductColor(activeProduct.name, index)}
                   >
                     <i style={{ background: color.hex }} />
                     {color.name}

@@ -32,6 +32,35 @@ function NavigationLinks({ copy, onNavigate, className }) {
   )
 }
 
+function SitePreloader() {
+  const [isHidden, setIsHidden] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    if (isHidden) return undefined
+
+    const timeout = window.setTimeout(() => setIsHidden(true), 550)
+    return () => window.clearTimeout(timeout)
+  }, [isHidden])
+
+  return (
+    <div
+      className={`site-preloader${isHidden ? ' is-hidden' : ''}`}
+      role="status"
+      aria-label="Loading Pure Drop Water Solutions"
+      aria-hidden={isHidden}
+    >
+      <div className="preloader-mark">
+        <span className="preloader-spinner" aria-hidden="true" />
+        <img src="/images/logo.jpg" alt="" />
+      </div>
+      <span className="preloader-brand">PURE DROP</span>
+      <span className="preloader-caption">PURE WATER · PURE LIFE</span>
+    </div>
+  )
+}
+
 function SiteHeader() {
   const { language, setLanguage, copy } = useLanguage()
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -208,6 +237,7 @@ function SiteFooter() {
 export default function SiteLayout({ children }) {
   return (
     <>
+      <SitePreloader />
       <SiteHeader />
       {children}
       <SiteFooter />
